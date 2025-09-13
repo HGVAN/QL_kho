@@ -1,0 +1,1060 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>THƯ MỜI NHẬN VIỆC</title>
+<meta name="csrf-token" content="MHMXdIG4tBlzbq7sMs8y0wjq43Dtbf8PaMgnKDS3">
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<link rel="shortcut icon" href="https://rndwows.github.io/hcnswows/logowows.jpg" type="image/x-icon">
+<!-- jQuery library -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+
+<!-- Popper JS -->
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+
+<!-- Latest compiled JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/css/select2.min.css" rel="stylesheet" />
+
+<!-- Thêm các thư viện cho xuất Word -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docxtemplater/3.37.11/docxtemplater.js"></script>
+<script src="https://unpkg.com/pizzip@3.1.4/dist/pizzip.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+<style>
+    body {
+        background: rgb(204, 204, 204);
+        font-family: "Times New Roman", Times, serif;
+        max-width: 210mm;
+        margin: 0 auto;
+    }
+
+    page {
+        background: white;
+        display: block;
+        margin: 0 auto;
+        margin-bottom: 0.5cm;
+        box-shadow: 0 0 0.5cm rgba(0, 0, 0, 0.5);
+    }
+
+
+    #content {
+        font-size: 14pt;
+        padding: 45px;
+        line-height: 1.3;
+    }
+
+    .bold {
+        font-weight: bold;
+    }
+
+    .fixed-buttons {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 1000;
+    }
+
+    .btn-action {
+        width: 200px;
+        padding: 12px;
+        font-size: 14px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .btn-print {
+        background-color: #17a2b8;
+        color: white;
+    }
+
+    .btn-print:hover {
+        background-color: #138496;
+    }
+
+    .btn-word {
+        background-color: #2b579a;
+        color: white;
+    }
+
+    .btn-word:hover {
+        background-color: #1e3f6f;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 50px;
+        font-size: 18px;
+    }
+
+    .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #3498db;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 2s linear infinite;
+        margin: 20px auto;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    #loading-word {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        z-index: 2000;
+        text-align: center;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .error-message {
+        color: red;
+        text-align: center;
+        padding: 50px;
+        font-size: 16px;
+    }
+
+    .missing-param {
+        background-color: #fff3cd;
+        color: #856404;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border: 1px solid #ffeaa7;
+    }
+
+    /* Header table styling - giống mẫu Word */
+    .header-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 15px;
+        border: 1px solid #000;
+    }
+
+    .header-table td {
+        border: 1px solid #000;
+        padding: 5px;
+        vertical-align: middle;
+        text-align: center;
+        font-size: 13pt;
+    }
+
+    .logo-cell {
+        width: 80px;
+        height: 80px;
+    }
+
+    .logo-cell img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+    }
+
+    .company-name {
+        font-weight: bold;
+        font-size: 15pt;
+        padding: 8px;
+    }
+
+    .document-title strong {
+        font-weight: bold;
+        font-size: 21pt;
+        padding: 8px;
+    }
+
+    .header-info {
+        font-size: 10px;
+        padding: 3px;
+    }
+
+    /* Content styling */
+    .content-section {
+        margin: 10px 0;
+        text-align: justify;
+    }
+
+    .recipient-info {
+        margin: 15px 0;
+        font-weight: bold;
+    }
+
+    .basic-info {
+        margin: 15px 0;
+    }
+
+    .basic-info-item {
+        display: flex;
+        margin: 8px 0;
+        align-items: baseline;
+    }
+
+    .basic-info-label {
+        font-weight: bold;
+        min-width: 220px;
+        flex-shrink: 0;
+    }
+
+    .basic-info-value {
+        flex: 1;
+    }
+
+    /* Bảng lương và chế độ */
+    .expand-icon {
+        cursor: pointer;
+        margin-right: 5px;
+        user-select: none;
+    }
+
+    .salary-section-title {
+        font-weight: bold;
+        margin: 15px 0 5px 0;
+        cursor: pointer;
+    }
+
+    .salary-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0;
+        border: 1px solid #000;
+    }
+
+    .salary-table th,
+    .salary-table td {
+        border: 1px solid #000;
+        padding: 6px;
+        text-align: left;
+        vertical-align: top;
+        font-size: 15pt;
+    }
+
+    .salary-table th {
+        background-color: #f5f5f5;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .salary-table .stt-col {
+        width: 8%;
+        text-align: center;
+    }
+
+    .salary-table .group-col {
+        width: 20%;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .salary-table .detail-col {
+        width: 72%;
+    }
+
+    /* Các section khác */
+    .obligation-section,
+    .commitment-section {
+        margin: 15px 0;
+        text-align: justify;
+    }
+
+    .section-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .section-content {
+        margin-left: 0;
+        line-height: 1.4;
+    }
+
+    .section-content p {
+        margin: 6px 0;
+    }
+
+    .highlight-message {
+        text-align: center;
+        font-weight: bold;
+        margin: 20px 0;
+        font-size: 14pt;
+    }
+
+    .contact-info {
+        text-align: center;
+        font-style: italic;
+        margin: 15px 0;
+    }
+
+    /* Signature section */
+    .signature-section {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        page-break-inside: avoid;
+    }
+
+    .signature-column {
+        width: 45%;
+        text-align: center;
+    }
+
+    .signature-title {
+        font-weight: bold;
+        margin-bottom: 5px;
+        font-size: 15pt;
+    }
+
+    .signature-subtitle {
+        margin-bottom: 90px;
+        font-size: 12pt;
+    }
+
+    .signature-name {
+        font-weight: bold;
+        font-size: 15pt;
+    }
+
+    /* Số thư mời */
+    .document-number {
+        text-align: right;
+        margin: 10px 0;
+        font-weight: bold;
+    }
+
+    /* CSS cho print - chỉ ẩn nút và giữ nguyên layout */
+    @media print {
+        .fixed-buttons {
+            display: none !important;
+        }
+
+        .missing-param,
+        .error-message,
+        .loading,
+        #loading,
+        #loading-word {
+            display: none !important;
+        }
+
+        body {
+            background: white;
+            -webkit-print-color-adjust: exact;
+            color-adjust: exact;
+        }
+
+        page {
+            box-shadow: none;
+            margin: 0;
+        }
+
+        /* Đảm bảo font size không bị thay đổi khi in */
+        #content {
+            font-size: 17pt !important;
+            line-height: 1.3 !important;
+        }
+
+        .header-table td {
+            font-size: 13pt !important;
+        }
+
+        .header-info {
+            font-size: 11pt !important;
+        }
+
+        .company-name {
+            font-size: 15pt !important;
+        }
+
+        .document-title strong {
+            font-size: 21pt !important;
+        }
+
+        .salary-table th,
+        .salary-table td {
+            font-size: 15pt !important;
+        }
+
+        .highlight-message {
+            font-size: 14pt !important;
+        }
+
+        .signature-title {
+            font-size: 15pt !important;
+        }
+
+        .signature-subtitle {
+            font-size: 12pt !important;
+        }
+
+        .signature-name {
+            font-size: 15pt !important;
+        }
+    }
+
+    @page {
+        size: A4;
+        margin: 1cm;
+    }
+</style>
+
+<body>
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Đang tải dữ liệu thư mời nhận việc...</p>
+    </div>
+
+    <!-- Loading message for Word export -->
+    <div id="loading-word" class="hidden">
+        <div class="spinner"></div>
+        <p>Đang xuất file Word...</p>
+    </div>
+
+    <div class="fixed-buttons" style="display: none;" id="actionButtons">
+        <button onclick="window.print()" class="btn-action btn-print">
+            <i class="fa fa-print"></i> <span>In thư mời</span>
+        </button>
+        <button onclick="exportToWord()" class="btn-action btn-word">
+            <i class="fa fa-file-word"></i> <span>Xuất Word</span>
+        </button>
+    </div>
+
+    <page size="A4" id="page" layout="portrait" style="display: none;">
+        <div id="content">
+            <!-- Header table giống mẫu Word -->
+            <table class="header-table">
+                <tr>
+                    <td rowspan="4" class="logo-cell">
+                        <img src="https://rndwows.github.io/hcnswows/logowows.jpg" alt="WOWS Logo">
+                    </td>
+                    <td rowspan="2" class="company-name">
+                        <strong>CÔNG TY CỔ PHẦN TẬP ĐOÀN WOWS</strong>
+                    </td>
+                    <td class="header-info">
+                        <strong>Mã Hiệu</strong>
+                    </td>
+                    <td class="header-info">
+                        <strong>HCNS-QT01</strong>
+                    </td>
+                </tr>
+                <tr>
+
+                    <td class="header-info">
+                        <strong>Lần ban hành: 01</strong>
+                    </td>
+                    <td class="header-info">
+                        <strong>Hiệu chỉnh lần: 00</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="document-title">
+                        <strong>THƯ MỜI NHẬN VIỆC</strong>
+                    </td>
+                    <td class="header-info">
+                        <strong>Ngày ban hành:</strong><br>
+                        <span id="ngay_ban_hanh"></span>
+                    </td>
+                    <td class="header-info">
+                        <strong>Ngày hiệu chỉnh: 00</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="header-info">
+                        <strong>Số:</strong>
+                    </td>
+                    <td class="header-info">
+                        <strong><span id="ma_thoa_thuan"></span></strong>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- Thông tin người nhận -->
+            <div class="recipient-info">
+                Kính gửi (Anh/Chị): <span id="ho_va_ten"></span>
+            </div>
+
+            <!-- Lời mở đầu -->
+            <div class="content-section">
+                CÔNG TY CỔ PHẦN TẬP ĐOÀN WOWS (Wows Group) Cảm ơn anh/chị đã dành thời gian trao đổi công việc với chúng
+                tôi.
+            </div>
+
+            <div class="content-section">
+                Chúc mừng Anh/Chị đã được tuyển dụng vào vị trí: <strong><span id="vi_tri_lam_viec"></span></strong>
+            </div>
+
+            <div class="content-section">
+                Dưới đây là những điều khoản và điều kiện cơ bản khi làm việc tại Wows Group:
+            </div>
+
+            <!-- Thông tin cơ bản -->
+            <div class="basic-info">
+                <div class="basic-info-item">
+                    <span class="basic-info-label">Ngày bắt đầu làm việc: </span>
+                    <span class="basic-info-value"><span id="ngay_bat_dau_nhan_viec"></span></span>
+                </div>
+                <div class="basic-info-item">
+                    <span class="basic-info-label">Báo cáo cấp trên trực tiếp: </span>
+                    <span class="basic-info-value">Theo sự sắp xếp của ban giám đốc.</span>
+                </div>
+                <div class="basic-info-item">
+                    <span class="basic-info-label">Thời gian thử việc: </span>
+                    <span class="basic-info-value">Từ ngày: <span id="thu_viec_tu"></span> Đến ngày: <span
+                            id="thu_viec_den"></span></span>
+                </div>
+                <div class="basic-info-item">
+                    <span class="basic-info-label">Địa điểm làm việc: </span>
+                    <span class="basic-info-value">Theo sự sắp xếp của ban giám đốc.</span>
+                </div>
+                <div class="basic-info-item">
+                    <span class="basic-info-label">Thời gian làm việc: </span>
+                    <span class="basic-info-value"><span id="thoi_gian_lam_viec"></span></span>
+                </div>
+                <div class="basic-info-item">
+                    <span class="basic-info-label">Ngày nghỉ hàng tuần: </span>
+                    <span class="basic-info-value"><span id="ngay_nghi_hang_tuan"></span></span>
+                </div>
+                <div class="basic-info-item">
+                    <span class="basic-info-label">Trang thiết bị làm việc: </span>
+                    <span class="basic-info-value"> Theo yêu cầu công việc được phân công.</span>
+                </div>
+            </div>
+
+            <!-- Bảng lương và chế độ với expand/collapse -->
+            <div class="salary-section-title">
+                <strong>Lương và Chế độ:</strong>
+            </div>
+
+            <div id="salaryTableContainer">
+                <table class="salary-table">
+                    <tr>
+                        <th class="stt-col">STT</th>
+                        <th class="group-col">NHÓM</th>
+                        <th class="detail-col">CHI TIẾT</th>
+                    </tr>
+                    <tbody>
+                        <tr>
+                            <td rowspan="5" class="stt-col">1</td>
+                            <td rowspan="5" class="group-col">Nhóm lương</td>
+                            <td>- Lương chính thức (Gross): <strong><span id="thu_nhap_chinh_thuc"></span></strong> (Bao
+                                gồm Lương cơ bản, các khoản phụ cấp và thưởng KPI <span
+                                    id="tien_chuyen_can1"></span>/tháng). <br>
+                                - Lương giảng dạy: <strong><span id="tien_day"></span></strong>/giờ</td>
+                        </tr>
+                        <tr>
+                            <td>- Lương thử việc (Gross): <strong><span id="thu_nhap_thu_viec"></span></strong> (Bao gồm
+                                <span id="phan_tram_thu_nhap_thu_viec"></span>% của mức Lương cơ bản, các khoản phụ cấp
+                                khác và thưởng KPI <span id="tien_chuyen_can2"></span>/tháng).<br>
+                                - Lương giảng dạy thử việc: <strong><span id="tien_day_thu_viec"></span></strong>/giờ
+                            </td>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>- Lương tham gia BHXH, BHTN, BHYT: <strong><span id="luong_bh"></span></strong> /Tháng
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Ghi chú: Thưởng KPI <span id="tien_chuyen_can3"></span>/tháng căn cứ theo quy định về
+                                KPI của công ty</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Lương thực nhận = Lương tổng (Gross) – BHXH – BHYT – BHTN (10.5% trên mức lương cơ bản)
+                                – Thuế TNCN (nếu có) - Các khoản giảm trừ khác (nếu có)<br>
+                                <strong>Ghi chú:</strong><br>
+                                - Lương thực nhận hàng tháng căn cứ theo số ngày công làm việc thực tế so với công chuẩn
+                                của tháng, sau khi trừ đi các khoản theo luật lao động quy định.<br>
+                                - Lương tăng ca (nếu có) tính dựa vào mức lương cơ bản làm căn cứ (Mức tính tăng ca theo
+                                luật lao động).
+                            </td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2" class="stt-col">2</td>
+                            <td rowspan="2" class="group-col">Nhóm thưởng</td>
+                            <td>Theo chính sách đãi ngộ của công ty đối với HĐ lao động chính thức</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                - Thưởng hàng năm: Quy định của kế hoạch thưởng này được gắn liền với kết quả kinh doanh
+                                của Công ty, thâm niên công tác và thành tích đóng góp của Anh/chị trong năm.<br>
+                                - Với điều kiện Anh/chị vẫn còn đang làm việc cho Công ty cho đến thời điểm Công ty
+                                thanh toán tiền thưởng và không nằm trong thời gian xin nghỉ việc báo trước.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="stt-col">3</td>
+                            <td class="group-col">Nhóm phúc lợi</td>
+                            <td>
+                                - Hưởng chế độ BHXH, BHYT, BHTN quy định.<br>
+                                - Du lịch công ty hàng năm.<br>
+                                - Đào tạo nâng cao năng lực nhân viên.<br>
+                                - Cùng các chế độ khác theo Quy định của Công ty.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="stt-col">4</td>
+                            <td class="group-col">Ngày nghỉ</td>
+                            <td>- Theo luật Lao Động VN</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Nghĩa vụ -->
+            <div class="obligation-section">
+                <div class="section-title">Nghĩa vụ:</div>
+                <div class="section-content">
+                    <p><strong>Thuế:</strong> Anh/chị có trách nhiệm thanh toán tất cả các loại thuế và phí theo quy
+                        định hiện hành có liên quan đến thu nhập phát sinh từ việc làm của mình tại Công ty.</p>
+                    <p><strong>Các khoản Bảo hiểm bắt buộc:</strong> Anh có trách nhiệm đóng các khoản Bảo hiểm bắt buộc
+                        do Nhà nước quy định dựa trên mức lương cơ bản.</p>
+                    <p><strong>Tuân thủ Quy định:</strong> Anh được yêu cầu tôn trọng Pháp luật và tuân thủ toàn bộ các
+                        nội quy, quy định, bảo mật thông tin và các chính sách khác do Công ty ban hành tại từng thời
+                        điểm.</p>
+                </div>
+            </div>
+
+            <!-- Cam kết -->
+            <div class="commitment-section">
+                <div class="section-title">Cam kết:</div>
+                <div class="section-content">
+                    <p>Kể từ ngày ký nhận việc trở về sau, theo yêu cầu của Công ty, cá nhân phải đảm bảo được tính bảo
+                        mật tiền lương của mình. Cam kết không tiết lộ hoặc thăm hỏi tiền lương của bất kỳ đồng nghiệp
+                        nào. Nếu bị phát hiện, mọi cá nhân liên quan sẽ bị xử lý kỷ luật bằng việc hạ bậc lương (Tùy
+                        theo mức độ vi phạm).</p>
+                </div>
+            </div>
+
+            <div class="contact-info">
+                <em>Mọi chi tiết vui lòng xin liên hệ phòng Nhân sự.</em>
+            </div>
+
+            <div class="highlight-message">
+                <strong>WOWS GROUP RẤT HÂN HẠNH ĐƯỢC HỢP TÁC LÀM VIỆC VÀ CÙNG PHÁT TRIỂN!</strong>
+            </div>
+
+            <!-- Chữ ký -->
+            <div class="signature-section">
+                <div class="signature-column">
+                    <div class="signature-title">XÁC NHẬN CỦA ỨNG VIÊN</div>
+                    <div class="signature-subtitle">Tôi đã đọc và đồng ý nhận việc theo Thư mời này<br><em>(Ký và ghi rõ
+                            họ tên)</em></div>
+                    <div class="signature-name"><span id="ho_va_ten2"></span></div>
+                </div>
+                <div class="signature-column">
+                    <div class="signature-title">PHÊ DUYỆT</div>
+                    <div class="signature-title">TỔNG GIÁM ĐỐC</div>
+                    <div class="signature-subtitle" style="margin-bottom: 103px;"></div>
+                    <div class="signature-name"><strong>ĐỖ THỊ KIM THỦY</strong></div>
+                </div>
+            </div>
+        </div>
+    </page>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script>
+
+    <script>
+        // Global variable to store contract data for Word export
+        let globalContractData = null;
+
+        // Function to get URL parameter
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        // Function to format currency
+        function formatCurrency(amount) {
+            if (!amount) return '0 ₫';
+            let numberPart = amount.toString().replace(/[^\d]/g, '');
+            let formattedNumber = Number(numberPart).toLocaleString('vi-VN');
+            return formattedNumber + ' ₫';
+        }
+
+        // Function to format Vietnamese date
+        function formatVietnameseDate(dateString) {
+            if (!dateString) return '';
+
+            try {
+                let date;
+                if (dateString.includes('/')) {
+                    const parts = dateString.split('/');
+                    date = new Date(parts[2], parts[1] - 1, parts[0]);
+                } else if (dateString.includes('-')) {
+                    date = new Date(dateString);
+                } else {
+                    date = new Date(dateString);
+                }
+
+                const day = date.getDate();
+                const month = date.getMonth() + 1;
+                const year = date.getFullYear();
+
+                return `${day}/${month}/${year}`;
+            } catch (error) {
+                console.error('Error formatting Vietnamese date:', error);
+                return dateString;
+            }
+        }
+
+        // Function to format date for display (dd/mm/yyyy)
+        function formatDateDisplay(dateString) {
+            if (!dateString) return '';
+
+            try {
+                let date;
+                if (dateString.includes('/')) {
+                    const parts = dateString.split('/');
+                    if (parts.length === 3) {
+                        if (parts[2].length === 4) {
+                            return dateString;
+                        } else {
+                            date = new Date(parts[0], parts[1] - 1, parts[2]);
+                        }
+                    }
+                } else if (dateString.includes('-')) {
+                    date = new Date(dateString);
+                } else {
+                    date = new Date(dateString);
+                }
+
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+
+                return `${day}/${month}/${year}`;
+            } catch (error) {
+                console.error('Error formatting date:', error);
+                return dateString;
+            }
+        }
+
+        // Function to populate contract data from URL parameters
+        function populateContractDataFromURL() {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+
+                // Define parameter mapping for invitation letter
+                const paramMapping = {
+                    'ma_thoa_thuan': 'ma_thoa_thuan',
+                    'ngay_ban_hanh': 'ngay_ban_hanh',
+                    'ho_va_ten': 'ho_va_ten',
+                    'ho_va_ten2': 'ho_va_ten',
+                    'vi_tri_lam_viec': 'vi_tri_lam_viec',
+                    'ngay_bat_dau_nhan_viec': 'ngay_bat_dau_nhan_viec',
+                    'thu_viec_tu': 'thu_viec_tu',
+                    'thu_viec_den': 'thu_viec_den',
+                    'thoi_gian_lam_viec': 'thoi_gian_lam_viec',
+                    'ngay_nghi_hang_tuan': 'ngay_nghi_hang_tuan',
+                    'thu_nhap_chinh_thuc': 'thu_nhap_chinh_thuc',
+                    'thu_nhap_thu_viec': 'thu_nhap_thu_viec',
+                    'phan_tram_thu_nhap_thu_viec': 'phan_tram_thu_nhap_thu_viec',
+                    'luong_bh': 'luong_bh',
+                    'tien_chuyen_can1': 'tien_chuyen_can',
+                    'tien_chuyen_can2': 'tien_chuyen_can',
+                    'tien_chuyen_can3': 'tien_chuyen_can',
+                    'tien_day': 'tien_day',
+                    'tien_day_thu_viec': 'tien_day_thu_viec'
+                };
+
+                let missingParams = [];
+                let contractData = {};
+
+                // Get values for checking teaching salary
+                const tienDay = urlParams.get('tien_day');
+                const tienDayThuViec = urlParams.get('tien_day_thu_viec');
+
+                // Process each parameter
+                Object.keys(paramMapping).forEach(elementId => {
+                    const paramName = paramMapping[elementId];
+                    const paramValue = urlParams.get(paramName);
+
+                    if (paramValue) {
+                        let displayValue = paramValue;
+
+                        // Format dates appropriately
+                        if (paramName === 'ngay_ban_hanh') {
+                            displayValue = formatVietnameseDate(paramValue);
+                        } else if (['ngay_bat_dau_nhan_viec', 'thu_viec_tu', 'thu_viec_den'].includes(paramName)) {
+                            displayValue = formatDateDisplay(paramValue);
+                        } else if (['thu_nhap_chinh_thuc', 'thu_nhap_thu_viec', 'luong_bh', 'tien_chuyen_can', 'tien_day', 'tien_day_thu_viec'].includes(paramName)) {
+                            // Check if it's a number, if yes format as currency, otherwise display as is
+                            if (!isNaN(paramValue) && paramValue !== '') {
+                                displayValue = formatCurrency(paramValue);
+                            } else {
+                                displayValue = paramValue;
+                            }
+                        }
+
+                        // Set the value in the document
+                        const element = document.getElementById(elementId);
+                        if (element) {
+                            element.textContent = displayValue;
+                        }
+
+                        // Store for Word export
+                        contractData[paramName] = paramValue;
+                    } else {
+                        missingParams.push(`${paramName} (${elementId})`);
+                    }
+                });
+
+                // Hide teaching salary lines if values are 0
+                hideTeachingSalaryIfZero(tienDay, tienDayThuViec);
+
+                // Store data globally for Word export
+                globalContractData = {
+                    contractData: contractData,
+                    employeeData: contractData
+                };
+
+                // Check for missing required parameters
+                const requiredParams = ['ma_thoa_thuan', 'ho_va_ten', 'vi_tri_lam_viec'];
+                const missingRequired = requiredParams.filter(param => !urlParams.get(param));
+
+                if (missingRequired.length > 0) {
+                    showWarning(`Thiếu các thông tin quan trọng: ${missingRequired.join(', ')}`);
+                }
+
+                // Show missing parameters info if any
+                if (missingParams.length > 0) {
+                    console.warn('Missing parameters:', missingParams);
+                }
+
+                return true;
+
+            } catch (error) {
+                console.error('Error populating contract data from URL:', error);
+                throw error;
+            }
+        }
+
+        // Function to hide teaching salary lines if values are 0
+        function hideTeachingSalaryIfZero(tienDay, tienDayThuViec) {
+            // Check if tien_day is 0 or empty
+            if (!tienDay || tienDay === '0' || parseInt(tienDay) === 0) {
+                // Hide the teaching salary line in the first row
+                const firstRowCell = document.querySelector('table.salary-table tbody tr:first-child td:last-child');
+                if (firstRowCell) {
+                    let content = firstRowCell.innerHTML;
+                    // Remove the teaching salary line
+                    content = content.replace(/<br>\s*- Lương giảng dạy:.*?\/giờ/g, '');
+                    firstRowCell.innerHTML = content;
+                }
+            }
+
+            // Check if tien_day_thu_viec is 0 or empty
+            if (!tienDayThuViec || tienDayThuViec === '0' || parseInt(tienDayThuViec) === 0) {
+                // Hide the teaching salary line in the second row
+                const secondRowCell = document.querySelector('table.salary-table tbody tr:nth-child(2) td');
+                if (secondRowCell) {
+                    let content = secondRowCell.innerHTML;
+                    // Remove the probation teaching salary line
+                    content = content.replace(/<br>\s*- Lương giảng dạy thử việc:.*?\/giờ/g, '');
+                    secondRowCell.innerHTML = content;
+                }
+            }
+        }
+
+        // Function to show warning message
+        function showWarning(message) {
+            const warningDiv = document.createElement('div');
+            warningDiv.className = 'missing-param';
+            warningDiv.innerHTML = `
+             <i class="fa fa-exclamation-triangle"></i>
+             <strong>Cảnh báo:</strong> ${message}
+         `;
+            document.getElementById('content').insertBefore(warningDiv, document.getElementById('content').firstChild);
+        }
+
+        // Function to show error message
+        function showError(message) {
+            const loadingDiv = document.getElementById('loading');
+            loadingDiv.innerHTML = `
+             <div class="error-message">
+                 <i class="fa fa-exclamation-triangle" style="font-size: 48px; margin-bottom: 20px;"></i>
+                 <h4>Lỗi tải dữ liệu</h4>
+                 <p>${message}</p>
+                 <button onclick="location.reload()" class="btn btn-primary">Thử lại</button>
+             </div>
+         `;
+        }
+
+        // Function to show success and display contract
+        function showContract() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('page').style.display = 'block';
+            document.getElementById('actionButtons').style.display = 'flex';
+        }
+
+        // Function to export to Word
+        // Function to export to Word
+        async function exportToWord() {
+            try {
+                // Show loading
+                document.getElementById('loading-word').classList.remove('hidden');
+
+                // Get data from URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+
+                // Get teaching salary values
+                const tienDay = urlParams.get('tien_day');
+                const tienDayThuViec = urlParams.get('tien_day_thu_viec');
+
+                // Function to check if value should be hidden
+                function shouldHideValue(value) {
+                    return !value || value === '0' || parseInt(value) === 0;
+                }
+
+                // Prepare data for Word template from URL parameters
+                const wordData = {
+                    ma_thoa_thuan: urlParams.get('ma_thoa_thuan') || '',
+                    ngay_ban_hanh: formatVietnameseDate(urlParams.get('ngay_ban_hanh')) || '',
+                    ho_va_ten: urlParams.get('ho_va_ten') || '',
+                    vi_tri_lam_viec: urlParams.get('vi_tri_lam_viec') || '',
+                    ngay_bat_dau_nhan_viec: formatDateDisplay(urlParams.get('ngay_bat_dau_nhan_viec')) || '',
+                    thu_viec_tu: formatDateDisplay(urlParams.get('thu_viec_tu')) || '',
+                    thu_viec_den: formatDateDisplay(urlParams.get('thu_viec_den')) || '',
+                    thoi_gian_lam_viec: urlParams.get('thoi_gian_lam_viec') || '',
+                    ngay_nghi_hang_tuan: urlParams.get('ngay_nghi_hang_tuan') || '',
+                    thu_nhap_chinh_thuc: formatCurrency(urlParams.get('thu_nhap_chinh_thuc')) || '',
+                    thu_nhap_thu_viec: formatCurrency(urlParams.get('thu_nhap_thu_viec')) || '',
+                    phan_tram_thu_nhap_thu_viec: urlParams.get('phan_tram_thu_nhap_thu_viec') || '',
+                    luong_bh: formatCurrency(urlParams.get('luong_bh')) || '',
+                    tien_chuyen_can: formatCurrency(urlParams.get('tien_chuyen_can')) || '',
+
+                    // Teaching salary fields - only set if not zero/empty
+                    tien_day: shouldHideValue(tienDay) ? null : formatCurrency(tienDay),
+                    tien_day_thu_viec: shouldHideValue(tienDayThuViec) ? null : formatCurrency(tienDayThuViec)
+                };
+
+                // Fetch Word template from server
+                const response = await fetch('templates/thu_moi_nhan_viec_template.docx');
+
+                if (!response.ok) {
+                    throw new Error('Không thể tải template Word');
+                }
+                const templateContent = await response.arrayBuffer();
+
+                // Create new instances of PizZip and docxtemplater
+                const zip = new PizZip(templateContent);
+                const doc = new window.docxtemplater(zip, {
+                    paragraphLoop: true,
+                    linebreaks: true,
+                    nullGetter: function () {
+                        return ""; // Return empty string for null values
+                    }
+                });
+
+                // Set data to template
+                doc.setData(wordData);
+                doc.render();
+
+                // Generate and download file
+                const blob = doc.getZip().generate({
+                    type: "blob",
+                    mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                });
+
+                const fileName = `Thu_moi_nhan_viec_${wordData.ho_va_ten.replace(/\s+/g, '_') || 'unknown'}.docx`;
+                saveAs(blob, fileName);
+
+                // Hide loading
+                document.getElementById('loading-word').classList.add('hidden');
+
+            } catch (error) {
+                console.error('Error exporting to Word:', error);
+                if (error.properties && error.properties.errors) {
+                    console.log('Template Error details:', error.properties.errors);
+                }
+                alert('Có lỗi khi xuất file Word: ' + error.message);
+                document.getElementById('loading-word').classList.add('hidden');
+            }
+        }
+
+        // Main initialization function
+        function initialize() {
+            try {
+                // Check if we have URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+
+                if (urlParams.toString() === '') {
+                    throw new Error('Không tìm thấy thông tin thư mời nhận việc trong URL. Vui lòng kiểm tra lại đường dẫn.');
+                }
+
+                // Populate contract data from URL parameters
+                populateContractDataFromURL();
+
+                // Show the contract
+                showContract();
+
+            } catch (error) {
+                console.error('Initialization failed:', error);
+                showError(error.message);
+            }
+        }
+
+        // CSRF token setup
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            initialize();
+        });
+
+        // Example URL format for reference
+        console.log(`
+Ví dụ URL để sử dụng THƯ MỜI NHẬN VIỆC (đã cập nhật giao diện):
+thu_moi_nhan_viec.html?ma_thoa_thuan=TMV001&ngay_ban_hanh=2025-06-26&ho_va_ten=Nguyễn Văn A&vi_tri_lam_viec=Nhân viên kinh doanh&ngay_bat_dau_nhan_viec=2025-07-01&thu_viec_tu=2025-07-01&thu_viec_den=2025-09-01&thoi_gian_lam_viec=8 giờ/ngày, 6 ngày/tuần&ngay_nghi_hang_tuan=Chủ nhật&thu_nhap_chinh_thuc=12000000&thu_nhap_thu_viec=9600000&phan_tram_thu_nhap_thu_viec=80%&luong_bh=8500000&tien_chuyen_can=500000
+
+Các tham số có thể truyền:
+- ma_thoa_thuan: Mã thỏa thuận/Số thư mời
+- ngay_ban_hanh: Ngày ban hành (YYYY-MM-DD hoặc DD/MM/YYYY)
+- ho_va_ten: Họ và tên ứng viên
+- vi_tri_lam_viec: Vị trí làm việc
+- ngay_bat_dau_nhan_viec: Ngày bắt đầu nhận việc (YYYY-MM-DD hoặc DD/MM/YYYY)
+- thu_viec_tu: Thử việc từ ngày (YYYY-MM-DD hoặc DD/MM/YYYY)
+- thu_viec_den: Thử việc đến ngày (YYYY-MM-DD hoặc DD/MM/YYYY)
+- thoi_gian_lam_viec: Thời gian làm việc (text)
+- ngay_nghi_hang_tuan: Ngày nghỉ hàng tuần (text)
+- thu_nhap_chinh_thuc: Thu nhập chính thức (số hoặc text)
+- thu_nhap_thu_viec: Thu nhập thử việc (số hoặc text)
+- phan_tram_thu_nhap_thu_viec: Phần trăm thu nhập thử việc (text)
+- luong_bh: Lương bảo hiểm (số hoặc text)
+- tien_chuyen_can: Tiền chuyên cần (số hoặc text)
+     `);
+    </script>
+</body>
+
+</html>

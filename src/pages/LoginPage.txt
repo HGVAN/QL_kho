@@ -1,0 +1,258 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import authUtils from '../utils/authUtils';
+import config from '../config/config';
+import { toast } from 'react-toastify';
+import { Card, CardContent } from '../components/ui/card';
+import { Eye, EyeOff, User, Lock, Shield, CheckCircle } from 'lucide-react';
+
+const LoginPage = () => {
+    const navigate = useNavigate();
+    const location = useLocation();
+    const [loading, setLoading] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
+    const [formData, setFormData] = useState({
+        username: '',
+        password: ''
+    });
+
+    useEffect(() => {
+        if (authUtils.isAuthenticated()) {
+            const returnUrl = localStorage.getItem('returnUrl');
+            if (returnUrl) {
+                localStorage.removeItem('returnUrl');
+                navigate(returnUrl);
+            } else {
+                navigate(config.ROUTES.DASHBOARD);
+            }
+        }
+    }, [navigate]);
+
+    const handleChange = (e) => {
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        if (!formData.username || !formData.password) {
+            toast.error('Vui lòng nhập đầy đủ thông tin đăng nhập!');
+            return;
+        }
+
+        setLoading(true);
+        try {
+            const user = await authUtils.login(formData.username, formData.password);
+            toast.success(`Xin chào ${user.username}!`);
+
+            setTimeout(() => {
+                const returnUrl = localStorage.getItem('returnUrl');
+                if (returnUrl) {
+                    localStorage.removeItem('returnUrl');
+                    navigate(returnUrl);
+                } else {
+                    navigate(config.ROUTES.DASHBOARD);
+                }
+            }, 300);
+        } catch (error) {
+            toast.error(error.message);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div className="min-h-screen flex flex-col md:flex-row">
+            {/* Left panel - Desktop branding */}
+            <div className="hidden md:block md:w-2/3 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 relative overflow-hidden">
+                {/* Background pattern */}
+                <div className="absolute inset-0 opacity-10">
+                    <div className="absolute inset-0" style={{
+                        backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
+                        backgroundSize: '40px 40px'
+                    }}></div>
+                </div>
+
+                <div className="absolute inset-0 flex flex-col justify-center items-center z-20 p-12">
+                    {/* Logo công ty */}
+                    <img
+                        src="/logo1.png"
+                        alt="WOWS HCNS Logo"
+                        className="h-28 w-auto object-contain mb-8"
+                    />
+                    
+                    <div className="text-center space-y-6">
+                        <h2 className="text-4xl font-bold text-white leading-tight">
+                            Hệ thống Quản lý
+                            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+                                Hành chính Nhân sự
+                            </span>
+                        </h2>
+                        <p className="text-xl text-blue-100 max-w-md">
+                            Đồng hành cùng doanh nghiệp trong quản lý nguồn nhân lực hiệu quả
+                        </p>
+
+                        {/* Features */}
+                        <div className="grid grid-cols-2 gap-4 max-w-sm mx-auto mt-8">
+                            <div className="flex flex-col items-center space-y-2 text-blue-100">
+                                <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+                                    <Shield className="w-6 h-6 text-blue-300" />
+                                </div>
+                                <span className="text-sm">Bảo mật cao</span>
+                            </div>
+                            <div className="flex flex-col items-center space-y-2 text-blue-100">
+                                <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+                                    <CheckCircle className="w-6 h-6 text-blue-300" />
+                                </div>
+                                <span className="text-sm">Quản lý tập trung</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Right panel - Login form */}
+            <div className="w-full md:w-1/3 flex items-center justify-center p-6 bg-gray-50">
+                <div className="w-full max-w-md">
+                    {/* Mobile logo và header */}
+                    <div className="md:hidden flex flex-col items-center mb-8">
+                        <img
+                            src="/logo1.png"
+                            alt="WOWS HCNS Logo"
+                            className="h-20 w-auto object-contain mb-4"
+                        />
+                        <h2 className="text-2xl font-bold text-gray-800 text-center">
+                            Hành chính Nhân sự
+                        </h2>
+                    </div>
+
+                    <Card className="border-0 shadow-2xl bg-white rounded-2xl overflow-hidden">
+                        <CardContent className="p-8">
+                            <div className="text-center mb-8">
+                                {/* Icon đăng nhập */}
+                                <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-2xl mx-auto flex items-center justify-center shadow-lg mb-4">
+                                    <Lock className="w-8 h-8 text-white" />
+                                </div>
+                                <h1 className="text-2xl font-bold text-gray-800 mb-2">
+                                    Đăng nhập Hệ thống
+                                </h1>
+                            </div>
+
+                            {location.state?.from && (
+                                <div className="mb-6 p-4 bg-gradient-to-r from-blue-50 to-cyan-50 border border-blue-200 rounded-xl">
+                                    <p className="text-blue-700 text-sm text-center">
+                                        Bạn cần đăng nhập để truy cập <strong>{location.state.from}</strong>
+                                    </p>
+                                </div>
+                            )}
+
+                            <form onSubmit={handleSubmit} className="space-y-6">
+                                <div className="space-y-2">
+                                    <label
+                                        htmlFor="username"
+                                        className="block text-sm font-medium text-gray-700"
+                                    >
+                                        Mã nhân viên
+                                    </label>
+                                    <div className="relative group">
+                                        <input
+                                            id="username"
+                                            name="username"
+                                            type="text"
+                                            required
+                                            placeholder="Nhập mã nhân viên của bạn"
+                                            className="w-full h-12 pl-4 pr-10 rounded-xl border-2 border-gray-200 focus:border-blue-600 
+                                                      focus:ring-2 focus:ring-blue-600/20 transition-all duration-300 outline-none bg-gray-50 focus:bg-white"
+                                            value={formData.username}
+                                            onChange={handleChange}
+                                        />
+                                        <div className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-600 transition-colors">
+                                            <User className="h-5 w-5" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="space-y-2">
+                                    <div className="flex justify-between items-center">
+                                        <label
+                                            htmlFor="password"
+                                            className="block text-sm font-medium text-gray-700"
+                                        >
+                                            Mật khẩu
+                                        </label>
+                                        <a href="#" className="text-xs text-blue-600 hover:underline font-medium">
+                                            Quên mật khẩu?
+                                        </a>
+                                    </div>
+                                    <div className="relative group">
+                                        <input
+                                            id="password"
+                                            name="password"
+                                            type={showPassword ? 'text' : 'password'}
+                                            required
+                                            placeholder="Nhập mật khẩu của bạn"
+                                            className="w-full h-12 pl-4 pr-12 rounded-xl border-2 border-gray-200 focus:border-blue-600
+                                                      focus:ring-2 focus:ring-blue-600/20 transition-all duration-300 outline-none bg-gray-50 focus:bg-white"
+                                            value={formData.password}
+                                            onChange={handleChange}
+                                        />
+                                        <button
+                                            type="button"
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-600 transition-colors"
+                                            onClick={() => setShowPassword(!showPassword)}
+                                        >
+                                            {showPassword ? (
+                                                <EyeOff className="h-5 w-5" />
+                                            ) : (
+                                                <Eye className="h-5 w-5" />
+                                            )}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    disabled={loading}
+                                    className="w-full h-12 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600
+                                              text-white font-semibold rounded-xl shadow-lg hover:shadow-xl
+                                              transform hover:-translate-y-0.5 transition-all duration-300
+                                              disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none
+                                              flex items-center justify-center space-x-2"
+                                >
+                                    {loading ? (
+                                        <div className="flex items-center">
+                                            <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                            </svg>
+                                            Đang xử lý...
+                                        </div>
+                                    ) : (
+                                        <span>ĐĂNG NHẬP HỆ THỐNG</span>
+                                    )}
+                                </button>
+                            </form>
+
+                            <div className="mt-8 text-center">
+                                <p className="text-sm text-gray-600">
+                                    Chưa có tài khoản? 
+                                    <a href="#" className="text-blue-600 font-medium ml-1 hover:underline">
+                                        Liên hệ phòng HCNS
+                                    </a>
+                                </p>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    <div className="text-center mt-6 text-gray-500 text-sm">
+                        © 2025 WOWS HCNS - Phòng Hành Chính Nhân Sự. All rights reserved.
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default LoginPage;

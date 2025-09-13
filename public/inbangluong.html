@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Lương</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 15px;
+        }
+
+        .header {
+            text-align: left;
+            margin-bottom: 15px;
+            padding: 0 10px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 10px;
+            /* background: #ff6b35; */
+            /* Xóa dòng này */
+            /* border-radius: 50%; */
+            /* Xóa dòng này */
+            overflow: hidden;
+        }
+
+        .company-name {
+            display: inline-block;
+            vertical-align: middle;
+            font-size: 16px;
+            line-height: 2;
+        }
+
+        .phone {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 15px 0 5px 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .employee-section {
+            display: table;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .employee-left,
+        .employee-right {
+            display: table-cell;
+            width: 50%;
+            vertical-align: top;
+            padding: 0 10px;
+        }
+
+        .employee-right {
+            text-align: right;
+        }
+
+        .info-line {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .main-content {
+            display: table;
+            width: 100%;
+            border-spacing: 10px 0;
+        }
+
+        .income-agreed,
+        .income-actual {
+            display: table-cell;
+            width: 50%;
+            vertical-align: top;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            background: #cfe2f3;
+            padding: 6px !important;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .section-header .item-name {
+            color: #0b5394;
+        }
+
+        .amount-line {
+            text-align: right;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .category {
+            margin-bottom: 13px;
+        }
+
+        .category-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            padding: 1px 0;
+            border-bottom: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            flex: 1;
+        }
+
+        .item-amount {
+            font-weight: bold;
+        }
+
+        .deductions {
+            width: 50%;
+            border-top: 1px solid #ccc;
+        }
+
+        .total-section {
+            display: flex;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 5px;
+            font-style: italic;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .blank-line {
+            border-bottom: 1px solid #ddd;
+            height: 12px;
+            margin-bottom: 2px;
+        }
+
+        /* Print Button Styles */
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #0056b3;
+        }
+
+        /* Hide print button when printing */
+        @media print {
+            .print-button {
+                display: none;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            .container {
+                max-width: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Print Button -->
+    <button class="print-button" onclick="window.print()">🖨️ In Phiếu Lương</button>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <img src="https://rndwows.github.io/hcnswows/WOWS-GROUP-logo.png" alt="WOWS GROUP Logo"
+                    style="width:40px;height:40px;">
+            </div>
+            <div class="company-name">
+                <!-- ...existing code... -->
+                <div>Cụm công nghiệp Genimex, Khu phố 7, P. Uyên Hưng, Tp. Tân Uyên, T. Bình Dương</div>
+                <div>Điện thoại: ĐT: (0274)99.99.899</div>
+            </div>
+        </div>
+
+        <!-- Title -->
+        <div class="title">PHIẾU LƯƠNG</div>
+        <div class="subtitle" id="tenbangluong">-</div>
+
+        <!-- Employee Info -->
+        <div class="employee-section">
+            <div class="employee-left">
+                <div class="info-line"><strong>Mã nhân viên:</strong> <span id="manhanvien">-</span></div>
+                <div class="info-line"><strong>Họ và tên:</strong> <span id="hovaten">-</span></div>
+                <div class="info-line"><strong>Chức vụ:</strong> <span id="chucvu">-</span></div>
+            </div>
+            <div class="employee-right">
+                <div class="info-line"><strong>Ngày công Chuẩn:</strong> <span id="ngaycongchuan">-</span></div>
+                <div class="info-line"><strong>Ngày công Thực tế:</strong> <span id="cong">-</span></div>
+                <div class="info-line"><strong>Ngày nghỉ hưởng lương/ phép năm:</strong> <span id="phepnam">-</span>
+                </div>
+                <div class="info-line"><strong>Số giờ dạy:</strong> <span id="gioday">-</span></div>
+                <div class="info-line"><strong>Số người phụ thuộc:</strong> <span id="phuthuoc">-</span></div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Thu nhập thỏa thuận -->
+            <div class="income-agreed">
+                <div class="section-header">
+                    <span class="item-name">I. Thu nhập thỏa thuận</span>
+                    <span class="item-amount"><span id="thunhapthoathuan">0</span> đ</span>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">
+                        <div class="item">
+                            <span class="item-name">1. Lương:</span>
+                            <span class="item-amount"><span id="luongthoathuan">0</span> đ</span>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">1.1 Lương Cơ bản:</span>
+                        <span class="item-amount"><span id="luongcoban">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">1.2 Lương giờ dạy:</span>
+                        <span class="item-amount"><span id="luonggioday">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">1.3 Lương BHXH:</span>
+                        <span class="item-amount"><span id="luongbhxh">0</span> đ</span>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">
+                        <div class="item">
+                            <span class="item-name">2. Phụ Cấp:</span>
+                            <span class="item-amount"><span id="phucap">0</span> đ</span>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">2.1 Cơm trưa:</span>
+                        <span class="item-amount"><span id="com">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">2.2 Nhà ở:</span>
+                        <span class="item-amount"><span id="nhao">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">2.3 Đi lại:</span>
+                        <span class="item-amount"><span id="dilai">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">2.4 Điện thoại:</span>
+                        <span class="item-amount"><span id="dienthoai">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">2.5 Khác:</span>
+                        <span class="item-amount"><span id="phucapkhac">0</span> đ</span>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">
+                        <div class="item">
+                            <span class="item-name">3. Thưởng</span>
+                            <span class="item-amount"><span id="thuong">0</span> đ</span>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">3.1 Chuyên cần:</span>
+                        <span class="item-amount"><span id="chuyencan">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">3.2 KPI:</span>
+                        <span class="item-amount"><span id="kpi">0</span> đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thu nhập thực tế -->
+            <div class="income-actual">
+                <div class="section-header">
+                    <span class="item-name">II. Thu nhập thực tế </span>
+                    <span class="item-amount"><span id="luongtt">0</span> đ</span>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">
+                        <div class="item">
+                            <span class="item-name">1. Lương:</span>
+                            <span class="item-amount"><span id="luong">0</span> đ</span>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">1.1 Lương Cơ bản:</span>
+                        <span class="item-amount"><span id="luongcobantt">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">1.2 Lương ngày nghỉ/ phép năm</span>
+                        <span class="item-amount"><span id="phepnamtt">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">1.3 Lương ngoài giờ</span>
+                        <span class="item-amount"><span id="luongngoaigio">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">1.4 Lương giờ dạy</span>
+                        <span class="item-amount"><span id="luonggiodaytt">0</span> đ</span>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">
+                        <div class="item">
+                            <span class="item-name">2. Phụ Cấp:</span>
+                            <span class="item-amount"><span id="phucaptt">0</span> đ</span>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">2.2 Cơm trưa:</span>
+                        <span class="item-amount"><span id="comtt">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">2.3 Nhà ở:</span>
+                        <span class="item-amount"><span id="nhaott">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">2.4 Đi lại:</span>
+                        <span class="item-amount"><span id="dilaitt">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">2.5 Điện thoại:</span>
+                        <span class="item-amount"><span id="dienthoaitt">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">2.6 Khác:</span>
+                        <span class="item-amount"><span id="phucapkhactt">0</span> đ</span>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">
+                        <div class="item">
+                            <span class="item-name">3. Thưởng</span>
+                            <span class="item-amount"><span id="thuongtt">0</span> đ</span>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">3.1 Chuyên cần:</span>
+                        <span class="item-amount"><span id="chuyencantt">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">3.2 KPI:</span>
+                        <span class="item-amount"><span id="kpitt">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">3.3 Thưởng khác:</span>
+                        <span class="item-amount"><span id="thuongkhac">0</span> đ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deductions -->
+        <div style="display: flex; justify-content: flex-end; padding: 5px;">
+            <div class="deductions">
+                <div class="section-header">
+                    <span class="item-name">III. Các khoản giảm trừ</span>
+                    <span class="item-amount"><span id="giamtru">0</span> đ</span>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">
+                        <div class="item">
+                            <span class="item-name">1. Bảo hiểm bắt buộc</span>
+                            <span class="item-amount"><span id="baohiem">0</span> đ</span>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">1.1 BHYT</span>
+                        <span class="item-amount"><span id="bhyt">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">1.2 BHXH</span>
+                        <span class="item-amount"><span id="bhxh">0</span> đ</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">1.3 BHTN</span>
+                        <span class="item-amount"><span id="bhtn">0</span> đ</span>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">
+                        <div class="item">
+                            <span class="item-name">2. Thuế TNCN</span>
+                            <span class="item-amount"><span id="thuetncn">0</span> đ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">
+                        <div class="item">
+                            <span class="item-name">3. Tạm ứng</span>
+                            <span class="item-amount"><span id="tamung">0</span> đ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">
+                        <div class="item">
+                            <span class="item-name">4. Khác</span>
+                            <span class="item-amount"><span id="khoantrukhac">0</span> đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total -->
+        <div class="total-section">
+            <div style="width: 50%; background: #ffe599; padding: 6px;">
+                <span class="item-name">TỔNG LƯƠNG THỰC NHẬN</span>
+            </div>
+
+            <div style="width: 50%; background: #fff2cc; padding: 6px; color: red;">
+                <span class="item-name"><span id="thucnhan">0</span> đ</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <em>Wows chân thành cảm ơn sự cộng tác của anh/chị!</em>
+        </div>
+    </div>
+
+    <script>
+        // Function to get URL parameters
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        // Function to format number with thousand separators
+        function formatNumber(num) {
+            if (!num || num === '0' || num === '') return '0';
+            return parseInt(num).toLocaleString('vi-VN');
+        }
+
+        // Function to populate data from URL parameters
+        function populateData() {
+            const fields = [
+                'tenbangluong', 'manhanvien', 'hovaten', 'chucvu', 'ngaycongchuan',
+                'cong', 'phepnam', 'gioday', 'phuthuoc', 'thunhapthoathuan',
+                'luongthoathuan', 'luongcoban', 'luonggioday', 'luongbhxh',
+                'phucap', 'com', 'nhao', 'dilai', 'dienthoai', 'thuong',
+                'chuyencan', 'kpi', 'luongtt', 'luong', 'luongcobantt',
+                'phepnamtt', 'luongngoaigio', 'luonggiodaytt', 'phucaptt',
+                'comtt', 'nhaott', 'dilaitt', 'dienthoaitt', 'phucapkhac',
+                'phucapkhactt', 'thuongtt', 'chuyencantt', 'kpitt', 'thuongkhac',
+                'giamtru', 'baohiem', 'bhyt', 'bhxh', 'bhtn', 'thuetncn',
+                'tamung', 'khoantrukhac', 'thucnhan'
+            ];
+
+            fields.forEach(field => {
+                const value = getUrlParameter(field);
+                const element = document.getElementById(field);
+
+                if (element) {
+                    if (field === 'tenbangluong' || field === 'manhanvien' ||
+                        field === 'hovaten' || field === 'chucvu' ||
+                        field === 'ngaycongchuan' || field === 'cong' ||
+                        field === 'phepnam' || field === 'gioday' ||
+                        field === 'phuthuoc') {
+                        // These fields don't need number formatting
+                        element.textContent = value || '-';
+                    } else {
+                        // These fields need number formatting
+                        element.textContent = formatNumber(value);
+                    }
+                }
+            });
+        }
+
+        // Load data when page loads
+        document.addEventListener('DOMContentLoaded', populateData);
+    </script>
+</body>
+
+</html>

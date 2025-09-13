@@ -1,0 +1,831 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>HỢP ĐỒNG THỬ VIỆC FULL</title>
+<meta name="csrf-token" content="MHMXdIG4tBlzbq7sMs8y0wjq43Dtbf8PaMgnKDS3">
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<link rel="shortcut icon" href="https://rndwows.github.io/hcnswows/logowows.jpg" type="image/x-icon">
+<!-- jQuery library -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+
+<!-- Popper JS -->
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+
+<!-- Latest compiled JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/css/select2.min.css" rel="stylesheet" />
+
+<!-- Thêm các thư viện cho xuất Word -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docxtemplater/3.37.11/docxtemplater.js"></script>
+<script src="https://unpkg.com/pizzip@3.1.4/dist/pizzip.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+<style>
+    body {
+        background: rgb(204, 204, 204);
+        font-family: "Times New Roman", Times, serif;
+        max-width: 210mm;
+        margin: 0 auto;
+    }
+
+    page {
+        background: white;
+        display: block;
+        margin: 0 auto;
+        margin-bottom: 0.5cm;
+        box-shadow: 0 0 0.5cm rgba(0, 0, 0, 0.5);
+    }
+
+    @media print {
+
+        #content {
+            margin: 0;
+            box-shadow: 0;
+            font-size: 17pt !important;
+        }
+
+        .big-title {
+            font-size: 18px !important;
+        }
+
+        .total-pay {
+            font-size: 15px !important;
+        }
+
+        @page {
+            size: auto;
+        }
+
+        #content-split {
+            margin-top: 40px;
+            position: absolute;
+            top: 50%;
+            width: 920px;
+        }
+
+        .height_hr {
+            border-top: 3px dashed black;
+            width: 100%;
+            position: absolute;
+            top: 49%;
+        }
+
+        #content-split .div-logo {
+            position: relative;
+            top: -10px;
+            left: 10px;
+        }
+
+        .fixed-buttons {
+            display: none !important;
+        }
+    }
+
+    #content {
+        font-size: 14pt;
+        padding: 40px;
+        line-height: 1.3;
+    }
+
+    .center {
+        text-align: center;
+    }
+
+    .right {
+        text-align: right;
+    }
+
+    .bold {
+        font-weight: bold;
+    }
+
+    .big-title {
+        font-size: 15px;
+    }
+
+    #fixed-panel,
+    #fixed-show-user,
+    #fixed-show-reason {
+        font-size: 13px;
+    }
+
+    #select-setup-print {
+        position: relative;
+        top: -2px;
+        background-color: #17a2b8;
+        color: white;
+    }
+
+    #setup-print {
+        position: fixed;
+        top: 480px;
+        left: 30px;
+        width: 150px;
+        height: 54px;
+        background-color: #ffffff;
+        padding: 10px;
+        border-radius: 5px;
+        box-shadow: 0 0 0.5cm rgba(0, 0, 0, 0.5);
+    }
+
+    .heigth-90px {
+        height: 90px !important;
+    }
+
+    #page {
+        margin-top: 20px;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .big-title {
+        text-transform: uppercase;
+        font-weight: bold;
+        padding-bottom: 5px;
+    }
+
+    hr {
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+
+    .bold {
+        font-weight: bold;
+    }
+
+    .info_student {
+        margin-top: 10px;
+        text-align: justify;
+    }
+
+    .info_contract {
+        margin-bottom: 5px !important
+    }
+
+    .fixed-buttons {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 1000;
+    }
+
+    .btn-action {
+        width: 200px;
+        padding: 12px;
+        font-size: 14px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .btn-print {
+        background-color: #17a2b8;
+        color: white;
+    }
+
+    .btn-print:hover {
+        background-color: #138496;
+    }
+
+    .btn-word {
+        background-color: #2b579a;
+        color: white;
+    }
+
+    .btn-word:hover {
+        background-color: #1e3f6f;
+    }
+
+    @media only screen and (max-width: 1024px) {
+        #fixed-panel {
+            display: none !important;
+        }
+
+        #list_option_print {
+            display: none !important;
+        }
+    }
+
+    @media print {
+        .khoi-chu-ky {
+            page-break-inside: avoid;
+        }
+    }
+
+    .khoi-chu-ky {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 50px;
+    }
+
+    .cot-chu-ky {
+        width: 45%;
+        text-align: center;
+    }
+
+    .tieu-de-chu-ky {
+        font-weight: bold;
+    }
+
+    .tieu-de-chu-ky-2 {
+        margin-bottom: 70px;
+    }
+
+    /* Loading spinner */
+    .loading {
+        text-align: center;
+        padding: 50px;
+        font-size: 18px;
+    }
+
+    .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #3498db;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 2s linear infinite;
+        margin: 20px auto;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    #loading-word {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        z-index: 2000;
+        text-align: center;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .error-message {
+        color: red;
+        text-align: center;
+        padding: 50px;
+        font-size: 16px;
+    }
+
+    .missing-param {
+        background-color: #fff3cd;
+        color: #856404;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border: 1px solid #ffeaa7;
+    }
+</style>
+
+<body>
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Đang tải dữ liệu hợp đồng...</p>
+    </div>
+
+    <!-- Loading message for Word export -->
+    <div id="loading-word" class="hidden">
+        <div class="spinner"></div>
+        <p>Đang xuất file Word...</p>
+    </div>
+
+    <div class="fixed-buttons" style="display: none;" id="actionButtons">
+        <button onclick="window.print()" class="btn-action btn-print">
+            <i class="fa fa-print"></i> <span>In hợp đồng</span>
+        </button>
+        <button onclick="exportToWord()" class="btn-action btn-word">
+            <i class="fa fa-file-word"></i> <span>Xuất Word</span>
+        </button>
+    </div>
+
+    <page size="A4" id="page" layout="portrait" style="display: none;">
+        <div id="content">
+            <div class="content_page1">
+                <div>
+                    <div style="width: 50%; float: right; text-align: center" class="bold">
+                        <div class="big-title" style="text-align: center;"><span> CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT
+                                NAM</span></div>
+                        <p>Độc lập – Tự do – Hạnh phúc</p>
+                    </div>
+                    <div style="width: 50%; float: right ; text-align: center" class="bold">
+                        <div class="big-title" style="text-align: center;"><span>CÔNG TY CỔ PHẦN TẬP ĐOÀN WOWS </span>
+                        </div>
+                        <p>Số: <span id="shd"></span></p>
+                    </div>
+                </div>
+                <div style="clear: both"></div>
+                <br>
+
+                <h2 style="text-align: center;" class="bold"><span>HỢP ĐỒNG THỬ VIỆC </span></h2>
+                <br>
+                <i>Hôm nay, Ngày <span id="nhdld"></span> Tại Công ty Cổ Phần Tập Đoàn Wows, chúng tôi gồm:</i>
+
+                <div class="info_student">
+                    <span class="bold">Bên A: </span> <i>(Bên sử dụng lao động)</i> : <span class="bold">CÔNG TY CỔ PHẦN
+                        TẬP ĐOÀN WOWS</span>
+                    <div><span class="bold">Mã số thuế:</span>&emsp; &emsp; 3702278001</div>
+                    <div><span class="bold">Đại diện:</span>&emsp; &emsp; &emsp; Bà Đỗ Thị Kim Thủy &emsp; &emsp;
+                        &emsp;&emsp; &emsp; <span class="bold">Chức vụ:</span> &emsp; Tổng Giám Đốc</div>
+                    <div><span class="bold">Địa chỉ:</span>&emsp; &emsp; &emsp;&ensp; Thửa đất số 131, Tờ bản đồ số 7,
+                        Đường ĐT 747, Khu phố 3, Phường Hội Nghĩa, Tân Uyên, Bình Dương.</div>
+                    <div><span class="bold">Điện thoại:</span>&emsp; &emsp;&ensp; (0274) 9999 899</div>
+                </div>
+
+                <div class="info_student">
+                    <span class="bold">Bên B: </span> <i>(Bên lao động)</i> : <span class="bold" id="hvt"></span>
+                    <div><span class="bold">Ngày sinh:</span>&emsp; &emsp;&ensp; <span id="ns"></span></div>
+                    <div><span class="bold">Số CCCD:</span>&emsp; &emsp; &ensp;<span id="cccd"></span> &emsp; &emsp;
+                        &emsp; &emsp; <span class="bold">Ngày cấp:</span> <span id="nccc"></span>&emsp; &emsp; &emsp;
+                        &emsp; <span class="bold">Nơi cấp: </span> <span id="nc"></span></div>
+                    <div><span class="bold">Địa chỉ:</span>&emsp; &emsp; &emsp;&ensp; <span id="dc"></span></div>
+                </div>
+
+                <p style=" text-align: justify;"><i>Sau khi thảo luận, Hai bên cùng thỏa thuận ký kết Hợp đồng thử việc
+                        (gọi tắt là "Hợp đồng") và cam kết thực hiện đúng những điều khoản sau:</i></p>
+
+                <h5 class="bold">ĐIỀU 1: THỜI HẠN CỦA HỢP ĐỒNG</h5>
+                <div class="info_student" style="margin-left: 13px;">
+                    <i> Loại hợp đồng: Hợp đồng thử việc</i>
+                    <div><span class="bold">Từ ngày:</span>&emsp; &emsp; &emsp; <span id="tungay"></span> &emsp; &emsp;
+                        &emsp;&emsp; &emsp; <span class="bold">Đến ngày:</span> &emsp; <span id="denngay"></span></div>
+                    <div><span class="bold">Địa điểm làm việc:</span> Văn phòng, các trung tâm/chi nhánh trực thuộc hệ
+                        thống của Công ty. Địa điểm làm việc nêu trên có thể được thay đổi để phù hợp với nhu cầu kinh
+                        doanh của Công ty và tính chất công việc mà bên B phụ trách.</div>
+                    <div><span class="bold">Chức vụ:</span> <span id="cv"></span></div>
+                    <div><span>Công việc phải làm:</span> Theo bảng Mô tả công việc và sự chỉ đạo của Trưởng bộ phận
+                        hoặc người quản lý trực tiếp.</div>
+                </div>
+                <br>
+
+                <h5 class="bold">ĐIỀU 2: CHẾ ĐỘ LÀM VIỆC</h5>
+                <div class="info_student" style="margin-left: 13px;">
+                    <div><span>- Thời giờ làm việc:</span> 48 tiếng/tuần</div>
+                    <div><span>- Thời gian làm việc:</span> 8 tiếng/ngày (theo sự phân công của Quản lý trực tiếp)</div>
+                    <div><span>- Thời gian nghỉ ngơi:</span> 01 tiếng/ngày</div>
+                    <div><span>- Ngày nghỉ hàng tuần:</span> 1 ngày/tuần, ngày nghỉ hàng tuần có thể thay đổi theo sự
+                        sắp xếp của Trưởng BP hoặc người quản lý trực tiếp.</div>
+                    <div>- Thời gian làm việc nêu trên có thể được thay đổi để phù hợp với nhu cầu kinh doanh của Công
+                        ty và tính chất công việc mà Bên B phụ trách, nhưng vẫn đảm bảo quy định của pháp luật về thời
+                        giờ làm việc, thời giờ nghỉ ngơi.</div>
+                    <div><span>Trang thiết bị làm việc:</span> Theo yêu cầu công việc được phân công.</div>
+                </div>
+                <br>
+
+                <h5 class="bold">ĐIỀU 3: QUYỀN LỢI VÀ NGHĨA VỤ CỦA BÊN B</h5>
+                <div class="info_student" style="margin-left: 13px;">
+                    <div><span class="bold">Quyền lợi:</span></div>
+                    <div><span>- Lương thử việc : <span id="lcb"></span></div>
+                    <div>- Các khoản phụ cấp khác (nếu có): theo thỏa ước lao động tập thể, hoặc theo chính sách, quy
+                        định của Công ty. Hình thức trả lương: trả lương tháng và được thanh toán bằng TM/ chuyển khoản
+                        mỗi tháng một (01) lần, vào ngày chín (09) mỗi tháng.</div>
+                    <div>Phương tiện đi lại: bên B tự túc</div>
+                    <div><span class="bold">Nghĩa vụ:</span></div>
+                    <div>- Hoàn thành những công việc do Bên B đảm nhận với chất lượng cao nhất trong khả năng của mình;
+                        đảm bảo thực hiện công việc một cách trung thực, vì lợi ích tốt nhất và duy nhất cho Bên A; hoàn
+                        toàn chịu trách nhiệm cá nhân đối với nội dung công việc và các quyết định do Bên B thực hiện,
+                        trừ các nội dung do Bên B đề xuất và đã được sự chấp thuận bằng văn bản hay email của Bên A.
+                    </div>
+                    <div>- Chấp hành Quy chế Điều hành và quản lý Công ty</div>
+                    <div>- Chấp hành kỷ luật lao động, Nội quy lao động, an toàn lao động theo quy chế, quy định và Nội
+                        quy của Công ty. Trích nộp những khoản thuế thu nhập cá nhân, bảo hiểm xã hội, các khoản phí
+                        Đoàn/Đảng …theo quy định của pháp luật.</div>
+                    <div>- Bồi thường thiệt hại về vật chất (nếu có): tuỳ theo mức độ thiệt hại</div>
+                    <div>- Tuyệt đối không sử dụng thông tin khách hàng của Công ty để trục lợi cá nhân.</div>
+                    <div>- Chấp hành quy định Bảo mật lương. Không trao đổi, chia sẻ thông tin về lương với cá nhân, tổ
+                        chức trong hoặc ngoài Công ty bằng bất cứ hình thức nào</div>
+                    <div>- Trả lại trang thiết bị làm việc, trả lại danh sách khách hàng, những thông tin thuộc về Bên A
+                        ngay tại thời điểm hoàn thành công việc, kết thúc Hợp đồng hoặc nghỉ việc.</div>
+                    <div>- Trong thời gian hiệu lực hợp đồng và trong vòng 24 tháng kể từ ngày nghỉ việc tại Công ty,
+                        Bên B không được phép: Cung cấp thông tin, tiết lộ bí mật tài chính, kinh doanh của Bên A ra
+                        ngoài, tiết lộ thông tin về khách hàng, mặt hàng, sản phẩm tương tự của Bên A cho bất kỳ tổ chức
+                        hoặc cá nhân nào mà chưa được sự đồng ý bằng văn bản từ phía Bên A. Trường hợp bị phát hiện, Bên
+                        B sẽ bị khởi tố trước pháp luật.</div>
+                    <div>- Trường hợp đơn phương chấm dứt Hợp đồng trước thời hạn, Bên B phải thực hiện việc báo trước
+                        cho Bên A bằng văn bản, thời hạn báo trước theo quy định của pháp luật.</div>
+                    <div>- Trường hợp Bên B đơn phương chấm dứt Hợp đồng trái pháp luật thì sẽ xử lý theo quy định của
+                        pháp luật lao động.</div>
+                    <div><span class="bold">Những thỏa thuận khác:</span></div>
+                    <div>- Bên B không được nhận quà biếu hay bất kỳ vật phẩm, lợi ích nào từ nhà cung cấp hoặc khách
+                        hàng. Trường hợp không từ chối được thì hướng dẫn nhà cung cấp hoặc khách hàng liên hệ bộ phận
+                        quản lý thu mua.</div>
+                    <div>- Bên B chỉ được tặng quà trong chương trình khuyến mãi cho khách hàng, không được tự ý tặng
+                        quà cho khách hàng ngoài chương trình khuyến mãi. Trường hợp hợp đặc biệt phải có sự đồng ý của
+                        Quản lý trực tiếp.</div>
+                    <div>- Bên A và Bên B có quyền đơn phương chấm dứt hợp đồng thử việc theo Điều 37, 38 của Bộ luật
+                        lao động hiện hành.</div>
+                    <div>- Khi đơn phương nghỉ việc, bị kỷ luật sa thải, Bên B phải bồi thường chi phí đào tạo theo qui
+                        định của Bên A (nếu có).</div>
+                    <div>- Bên B khi thôi việc có trách nhiệm hoàn trả các vật dụng văn phòng, trang thiết bị, đồng phục
+                        được cấp phát khi nhận việc. Trường hợp làm mất đồng phục, Bên B có nghĩa vụ hoàn trả bằng tiền
+                        mặt nguyên giá trị đồng phục.</div>
+                    <div>- Bên A sẽ không chịu trách nhiệm đảm bảo quyền lợi của Bên B nêu trên và những quyền lợi liên
+                        quan khác trong trường hợp Bên B sử dụng hồ sơ cá nhân giả mạo hoặc khai báo hồ sơ cá nhân không
+                        đúng sự thật.</div>
+                </div>
+                <br>
+
+                <h5 class="bold">ĐIỀU 4: NGHĨA VỤ VÀ QUYỀN HẠN CỦA BÊN A</h5>
+                <div class="info_student" style="margin-left: 13px;">
+                    <div><span class="bold">Nghĩa vụ:</span></div>
+                    <div><span>- Bảo đảm việc làm và thực hiện đầy đủ những điều cam kết trong Hợp đồng này.</div>
+                    <div>- Thanh toán đầy đủ, đúng thời hạn các chế độ và quyền lợi cho Bên B theo thỏa thuận.</div>
+                    <div>- Trường hợp đơn phương chấm dứt Hợp đồng trước thời hạn, Bên A phải thực hiện việc báo trước
+                        cho Bên B bằng văn bản, thời hạn báo trước theo quy định của pháp luật.</div>
+                    <div>- Trường hợp Bên A đơn phương chấm dứt hợp đồng thử việc trái pháp luật thì xử lý theo quy định
+                        của pháp luật lao động</div>
+                    <div><span class="bold">Quyền lợi:</span></div>
+                    <div>- Điều hành Bên B hoàn thành công việc theo Hợp đồng này (bố trí, sắp xếp điều chuyển, tạm
+                        ngừng việc).</div>
+                    <div>- Tạm hoãn, chấm dứt hợp đồng thử việc.</div>
+                    <div>- Có quyền đơn phương chấm dứt Hợp đồng nếu hiệu quả công việc do Bên B thực hiện không đúng
+                        theo thỏa thuận, hoặc có chứng cứ chứng minh rõ ràng việc Bên B không có đủ năng lực, khả năng
+                        như Bên B đã cam kết và việc tiếp tục thực hiện Hợp đồng này sẽ gây phương hại đến quyền lợi
+                        chính đáng của Bên A.</div>
+                </div>
+                <br>
+
+                <h5 class="bold">ĐIỀU 5: ĐIỀU KHOẢN THI HÀNH</h5>
+                <div class="info_student" style="margin-left: 13px;">
+                    <div><span>- Những vấn đề về lao động không ghi trong Hợp đồng này thì áp dụng quy định của pháp
+                            luật lao động</div>
+                    <div>- Hợp đồng này được làm thành hai (02) bản có giá trị pháp lý ngang nhau, mỗi bên giữ một (01)
+                        bản, có hiệu lực kể từ ngày ký.</div>
+                    <div>- Khi hai bên ký kết Phụ lục hợp đồng thử việc thì nội dung của Phụ lục hợp đồng thử việc cũng
+                        có giá trị như các nội dung của bản Hợp đồng này.</div>
+                    <div>- Trường hợp Bên A đơn phương chấm dứt hợp đồng thử việc trái pháp luật thì xử lý theo quy định
+                        của pháp luật lao động</div>
+                    <div>- Hai bên cam kết đã đọc, hiểu rõ toàn bộ nội dung của Hợp đồng này và cùng ký tên đồng ý dưới
+                        đây</div>
+                </div>
+                <br>
+
+                <div>
+                    <div class="khoi-chu-ky">
+                        <div class="cot-chu-ky">
+                            <div class="tieu-de-chu-ky">NGƯỜI LAO ĐỘNG</div>
+                            <p class="tieu-de-chu-ky-2">(Ký, ghi rõ họ tên)</p>
+                            <div><span class="bold" id="hvt2"></span></div>
+                        </div>
+                        <div class="cot-chu-ky">
+                            <div class="tieu-de-chu-ky">NGƯỜI SỬ DỤNG LAO ĐỘNG</div>
+                            <p class="tieu-de-chu-ky-2">(Ký, ghi rõ họ tên)</p>
+                            <div><span class="bold">Bà Đỗ Thị Kim Thủy</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </page>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script>
+
+    <script>
+        // Global variable to store contract data for Word export
+        let globalContractData = null;
+
+        // Function to get URL parameter
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        // Function to format currency
+        function formatCurrency(amount) {
+            if (!amount) return '0 ₫';
+            let numberPart = amount.toString().replace(/[^\d]/g, '');
+            let formattedNumber = Number(numberPart).toLocaleString('vi-VN');
+            return formattedNumber + ' ₫';
+        }
+
+        // Function to format Vietnamese date
+        function formatVietnameseDate(dateString) {
+            if (!dateString) return '';
+
+            try {
+                // Handle different date formats
+                let date;
+                if (dateString.includes('/')) {
+                    const parts = dateString.split('/');
+                    date = new Date(parts[2], parts[1] - 1, parts[0]); // dd/mm/yyyy
+                } else if (dateString.includes('-')) {
+                    date = new Date(dateString); // yyyy-mm-dd
+                } else {
+                    date = new Date(dateString);
+                }
+
+                const day = date.getDate();
+                const month = date.getMonth() + 1;
+                const year = date.getFullYear();
+
+                return `${day} tháng ${month} năm ${year}`;
+            } catch (error) {
+                console.error('Error formatting Vietnamese date:', error);
+                return dateString;
+            }
+        }
+
+        // Function to format date for display (dd/mm/yyyy)
+        function formatDateDisplay(dateString) {
+            if (!dateString) return '';
+
+            try {
+                // Handle different date formats
+                let date;
+                if (dateString.includes('/')) {
+                    const parts = dateString.split('/');
+                    if (parts.length === 3) {
+                        // Check if it's already in dd/mm/yyyy format
+                        if (parts[2].length === 4) {
+                            return dateString; // Already in correct format
+                        } else {
+                            date = new Date(parts[0], parts[1] - 1, parts[2]); // mm/dd/yy
+                        }
+                    }
+                } else if (dateString.includes('-')) {
+                    date = new Date(dateString); // yyyy-mm-dd
+                } else {
+                    date = new Date(dateString);
+                }
+
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+
+                return `${day}/${month}/${year}`;
+            } catch (error) {
+                console.error('Error formatting date:', error);
+                return dateString;
+            }
+        }
+
+        // Function to populate contract data from URL parameters
+        function populateContractDataFromURL() {
+            try {
+                // Get all parameters from URL
+                const urlParams = new URLSearchParams(window.location.search);
+
+                // Define parameter mapping
+                const paramMapping = {
+                    'shd': 'so_hop_dong',
+                    'nhdld': 'ngay_hop_dong',
+                    'hvt': 'ho_va_ten',
+                    'hvt2': 'ho_va_ten',
+                    'ns': 'ngay_sinh',
+                    'cccd': 'so_cccd',
+                    'nccc': 'ngay_cap_cccd',
+                    'nc': 'noi_cap_cccd',
+                    'dc': 'dia_chi',
+                    'tungay': 'tu_ngay',
+                    'denngay': 'den_ngay',
+                    'cv': 'chuc_vu',
+                    'lcb': 'luong_thu_viec'
+                };
+
+                let missingParams = [];
+                let contractData = {};
+
+                // Process each parameter
+                Object.keys(paramMapping).forEach(elementId => {
+                    const paramName = paramMapping[elementId];
+                    const paramValue = urlParams.get(paramName);
+
+                    if (paramValue) {
+                        let displayValue = paramValue;
+
+                        // Format dates appropriately
+                        if (paramName === 'ngay_hop_dong') {
+                            displayValue = formatVietnameseDate(paramValue);
+                        } else if (['ngay_sinh', 'tu_ngay', 'den_ngay', 'ngay_cap_cccd'].includes(paramName)) {
+                            displayValue = formatDateDisplay(paramValue);
+                        } else if (paramName === 'luong_thu_viec') {
+                            // Check if it's a number, if yes format as currency, otherwise display as is
+                            if (!isNaN(paramValue) && paramValue !== '') {
+                                displayValue = formatCurrency(paramValue);
+                            } else {
+                                displayValue = paramValue;
+                            }
+                        }
+
+                        // Set the value in the document
+                        const element = document.getElementById(elementId);
+                        if (element) {
+                            element.textContent = displayValue;
+                        }
+
+                        // Store for Word export
+                        contractData[paramName] = paramValue;
+                    } else {
+                        missingParams.push(`${paramName} (${elementId})`);
+                    }
+                });
+
+                // Store data globally for Word export
+                globalContractData = {
+                    contractData: contractData,
+                    employeeData: contractData // Since all data comes from URL, we use the same object
+                };
+
+                // Check for missing required parameters
+                const requiredParams = ['so_hop_dong', 'ho_va_ten', 'chuc_vu'];
+                const missingRequired = requiredParams.filter(param => !urlParams.get(param));
+
+                if (missingRequired.length > 0) {
+                    showWarning(`Thiếu các thông tin quan trọng: ${missingRequired.join(', ')}`);
+                }
+
+                // Show missing parameters info if any
+                if (missingParams.length > 0) {
+                    console.warn('Missing parameters:', missingParams);
+                }
+
+                return true;
+
+            } catch (error) {
+                console.error('Error populating contract data from URL:', error);
+                throw error;
+            }
+        }
+
+        // Function to show warning message
+        function showWarning(message) {
+            const warningDiv = document.createElement('div');
+            warningDiv.className = 'missing-param';
+            warningDiv.innerHTML = `
+               <i class="fa fa-exclamation-triangle"></i>
+               <strong>Cảnh báo:</strong> ${message}
+           `;
+            document.getElementById('content').insertBefore(warningDiv, document.getElementById('content').firstChild);
+        }
+
+        // Function to show error message
+        function showError(message) {
+            const loadingDiv = document.getElementById('loading');
+            loadingDiv.innerHTML = `
+               <div class="error-message">
+                   <i class="fa fa-exclamation-triangle" style="font-size: 48px; margin-bottom: 20px;"></i>
+                   <h4>Lỗi tải dữ liệu</h4>
+                   <p>${message}</p>
+                   <button onclick="location.reload()" class="btn btn-primary">Thử lại</button>
+               </div>
+           `;
+        }
+
+        // Function to show success and display contract
+        function showContract() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('page').style.display = 'block';
+            document.getElementById('actionButtons').style.display = 'flex';
+        }
+
+        // Function to export to Word
+        async function exportToWord() {
+            try {
+                // Show loading
+                document.getElementById('loading-word').classList.remove('hidden');
+
+                // Get data from URL parameters (same as how we populate the page)
+                const urlParams = new URLSearchParams(window.location.search);
+
+                // Prepare data for Word template from URL parameters
+                const wordData = {
+                    so_hop_dong: urlParams.get('so_hop_dong') || '',
+                    ngay_hop_dong: formatVietnameseDate(urlParams.get('ngay_hop_dong')) || '',
+                    ho_va_ten: urlParams.get('ho_va_ten') || '',
+                    ngay_sinh: formatDateDisplay(urlParams.get('ngay_sinh')) || '',
+                    so_cccd: urlParams.get('so_cccd') || '',
+                    ngay_cap_cccd: formatDateDisplay(urlParams.get('ngay_cap_cccd')) || '',
+                    noi_cap_cccd: urlParams.get('noi_cap_cccd') || '',
+                    dia_chi: urlParams.get('dia_chi') || '',
+                    tu_ngay: formatDateDisplay(urlParams.get('tu_ngay')) || '',
+                    den_ngay: formatDateDisplay(urlParams.get('den_ngay')) || '',
+                    chuc_vu: urlParams.get('chuc_vu') || '',
+                    luong_thu_viec: formatCurrency(urlParams.get('luong_thu_viec')) || 'Theo thỏa thuận'
+                };
+
+                // Fetch Word template from server
+                const response = await fetch('https://rnd6ws.github.io/templates/hop_dong_thu_viec_template.docx');
+                if (!response.ok) {
+                    throw new Error('Không thể tải template Word');
+                }
+                const templateContent = await response.arrayBuffer();
+
+                // Create new instances of PizZip and docxtemplater
+                const zip = new PizZip(templateContent);
+                const doc = new window.docxtemplater(zip, {
+                    paragraphLoop: true,
+                    linebreaks: true
+                });
+
+                // Set data to template
+                doc.setData(wordData);
+                doc.render();
+
+                // Generate and download file
+                const blob = doc.getZip().generate({
+                    type: "blob",
+                    mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                });
+
+                const fileName = `Hop_dong_thu_viec_${wordData.ho_va_ten.replace(/\s+/g, '_') || 'unknown'}.docx`;
+                saveAs(blob, fileName);
+
+                // Hide loading
+                document.getElementById('loading-word').classList.add('hidden');
+
+            } catch (error) {
+                console.error('Error exporting to Word:', error);
+                if (error.properties && error.properties.errors) {
+                    console.log('Template Error details:', error.properties.errors);
+                }
+                alert('Có lỗi khi xuất file Word: ' + error.message);
+                document.getElementById('loading-word').classList.add('hidden');
+            }
+        }
+
+        // Main initialization function
+        function initialize() {
+            try {
+                // Check if we have URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+
+                if (urlParams.toString() === '') {
+                    throw new Error('Không tìm thấy thông tin hợp đồng trong URL. Vui lòng kiểm tra lại đường dẫn.');
+                }
+
+                // Populate contract data from URL parameters
+                populateContractDataFromURL();
+
+                // Show the contract
+                showContract();
+
+            } catch (error) {
+                console.error('Initialization failed:', error);
+                showError(error.message);
+            }
+        }
+
+        // CSRF token setup
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            initialize();
+        });
+
+        // Example URL format for reference
+        console.log(`
+Ví dụ URL để sử dụng:
+contract.html?so_hop_dong=HD001&ngay_hop_dong=2025-06-18&ho_va_ten=Nguyễn Văn A&ngay_sinh=1990-01-01&so_cccd=123456789&ngay_cap_cccd=2010-01-01&noi_cap_cccd=Hà Nội&dia_chi=123 ABC, Hà Nội&tu_ngay=2025-06-18&den_ngay=2025-07-18&chuc_vu=Nhân viên&luong_thu_viec=5000000
+
+Các tham số có thể truyền:
+- so_hop_dong: Số hợp đồng
+- ngay_hop_dong: Ngày hợp đồng (YYYY-MM-DD hoặc DD/MM/YYYY)
+- ho_va_ten: Họ và tên nhân viên
+- ngay_sinh: Ngày sinh (YYYY-MM-DD hoặc DD/MM/YYYY)
+- so_cccd: Số CCCD
+- ngay_cap_cccd: Ngày cấp CCCD (YYYY-MM-DD hoặc DD/MM/YYYY)
+- noi_cap_cccd: Nơi cấp CCCD
+- dia_chi: Địa chỉ
+- tu_ngay: Từ ngày (YYYY-MM-DD hoặc DD/MM/YYYY)
+- den_ngay: Đến ngày (YYYY-MM-DD hoặc DD/MM/YYYY)
+- chuc_vu: Chức vụ
+- luong_thu_viec: Lương thử việc (số hoặc text)
+       `);
+    </script>
+</body>
+
+</html>

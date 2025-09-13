@@ -1,0 +1,741 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>QUYẾT ĐỊNH NGHỈ VIỆC</title>
+<meta name="csrf-token" content="MHMXdIG4tBlzbq7sMs8y0wjq43Dtbf8PaMgnKDS3">
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<link rel="shortcut icon" href="https://rndwows.github.io/hcnswows/logowows.jpg" type="image/x-icon">
+<!-- jQuery library -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+
+<!-- Popper JS -->
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+
+<!-- Latest compiled JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<!-- Thêm các thư viện cho xuất Word -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docxtemplater/3.37.11/docxtemplater.js"></script>
+<script src="https://unpkg.com/pizzip@3.1.4/dist/pizzip.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+<style>
+    body {
+        background: rgb(204, 204, 204);
+        font-family: "Times New Roman", Times, serif;
+    }
+
+    .document-container {
+        background: white;
+        display: block;
+        margin: 0 auto;
+        margin-bottom: 0.5cm;
+        box-shadow: 0 0 0.5cm rgba(0, 0, 0, 0.5);
+        width: 21cm;
+        min-height: 29.7cm;
+    }
+
+    @media print {
+        body {
+            margin: 0;
+            padding: 0;
+            background: white;
+        }
+
+        .document-container {
+            width: 100%;
+            min-height: auto;
+            margin: 0;
+            padding: 0;
+            box-shadow: none;
+            background: white;
+        }
+
+        #content {
+            margin: 0;
+            padding: 140px 100px !important;
+            box-shadow: none;
+            font-size: 15pt !important;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+            padding: 0;
+        }
+
+        .fixed-buttons {
+            display: none !important;
+        }
+    }
+
+    #content {
+        font-size: 13pt;
+        line-height: 1.5;
+        padding: 40px 60px;
+        text-align: justify;
+    }
+
+    .center {
+        text-align: center;
+    }
+
+    .bold {
+        font-weight: bold;
+    }
+
+    .italic {
+        font-style: italic;
+    }
+
+    /* Header styles */
+    .header-title {
+        text-align: center;
+        font-weight: bold;
+        font-size: 13pt;
+        margin-bottom: 8px;
+    }
+
+    .header-subtitle {
+        text-align: center;
+        font-weight: bold;
+        font-size: 13pt;
+        margin-bottom: 25px;
+    }
+
+    /* Decision title styles */
+    .decision-main-title {
+        text-align: center;
+        font-weight: bold;
+        font-size: 30px;
+    }
+
+    .decision-subtitle {
+        text-align: center;
+        font-style: italic;
+        font-size: 13pt;
+        margin-bottom: 15px;
+    }
+
+    .authority-title {
+        text-align: center;
+        font-weight: bold;
+        font-size: 13pt;
+        margin-bottom: 20px;
+    }
+
+    /* Basis section */
+    .basis-item {
+        font-style: italic;
+        text-align: justify;
+        line-height: 1.5;
+    }
+
+    /* Decision content title */
+    .decision-content-title {
+        text-align: center;
+        font-weight: bold;
+        font-size: 13pt;
+        margin: 20px 0 15px 0;
+    }
+
+    /* Article styles */
+    .article {
+        margin-bottom: 10px;
+        text-align: justify;
+        line-height: 1.5;
+    }
+
+    .article-number {
+        font-weight: bold;
+    }
+
+    /* Employee info lines */
+    .info-line {
+        margin-bottom: 8px;
+    }
+
+    /* Final paragraph */
+    .final-paragraph {
+        margin-top: 15px;
+        margin-bottom: 30px;
+        text-align: justify;
+        line-height: 1.5;
+    }
+
+    /* Signature section */
+    .signature-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+    }
+
+    .recipient-section {
+        width: 48%;
+    }
+
+    .signature-section {
+        width: 48%;
+        text-align: center;
+    }
+
+    .recipient-title {
+        font-style: italic;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .recipient-item {
+        margin-bottom: 5px;
+    }
+
+    .signature-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .signature-note {
+        font-style: italic;
+        margin-bottom: 140px;
+    }
+
+    .signature-name {
+        font-weight: bold;
+    }
+
+    /* Buttons */
+    .fixed-buttons {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 1000;
+    }
+
+    .btn-action {
+        width: 200px;
+        padding: 12px;
+        font-size: 14px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .btn-print {
+        background-color: #17a2b8;
+        color: white;
+    }
+
+    .btn-print:hover {
+        background-color: #138496;
+    }
+
+    .btn-word {
+        background-color: #2b579a;
+        color: white;
+    }
+
+    .btn-word:hover {
+        background-color: #1e3f6f;
+    }
+
+    /* Loading styles */
+    .loading {
+        text-align: center;
+        padding: 50px;
+        font-size: 18px;
+    }
+
+    .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #3498db;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 2s linear infinite;
+        margin: 20px auto;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    #loading-word {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        z-index: 2000;
+        text-align: center;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .error-message {
+        color: red;
+        text-align: center;
+        padding: 50px;
+        font-size: 16px;
+    }
+
+    .missing-param {
+        background-color: #fff3cd;
+        color: #856404;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border: 1px solid #ffeaa7;
+    }
+
+    .signature-date {
+        font-style: italic;
+        margin-bottom: 10px;
+        font-size: 13pt;
+    }
+
+    @media only screen and (max-width: 1024px) {
+        .signature-container {
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .recipient-section,
+        .signature-section {
+            width: 100%;
+        }
+    }
+</style>
+
+<body>
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Đang tải dữ liệu quyết định...</p>
+    </div>
+
+    <!-- Loading message for Word export -->
+    <div id="loading-word" class="hidden">
+        <div class="spinner"></div>
+        <p>Đang xuất file Word...</p>
+    </div>
+
+    <div class="fixed-buttons" style="display: none;" id="actionButtons">
+        <button onclick="window.print()" class="btn-action btn-print">
+            <i class="fa fa-print"></i> <span>In quyết định</span>
+        </button>
+        <button onclick="exportToWord()" class="btn-action btn-word">
+            <i class="fa fa-file-word"></i> <span>Xuất Word</span>
+        </button>
+    </div>
+
+    <div id="page" class="document-container" style="display: none;">
+        <div id="content">
+            <!-- Header -->
+            <div class="header-title">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+            <div class="header-subtitle">Độc lập - Tự do - Hạnh phúc</div>
+
+            <!-- Decision Title -->
+            <div class="decision-main-title">QUYẾT ĐỊNH</div>
+            <div class="decision-subtitle">V/v cho nghỉ việc</div>
+            <div class="authority-title">TỔNG GIÁM ĐỐC CÔNG TY</div>
+
+            <!-- Basis Section -->
+            <div class="basis-item">
+                Căn cứ Bộ luật Lao động nước Cộng hòa xã hội chủ nghĩa Việt Nam ngày 20/11/2019;
+            </div>
+            <div class="basis-item">
+                Căn cứ Hợp đồng lao động số <span id="so_hop_dong">{so_hop_dong}</span>, <span
+                    id="ngay_hop_dong">{ngay_hop_dong}</span>, giữa Công ty CÔNG TY CỔ PHẦN TẬP ĐOÀN WOWS, với Ông/Bà
+                <span id="ho_va_ten1">{ho_va_ten}</span>;
+            </div>
+            <div class="basis-item">
+                Xét đơn xin nghỉ việc của Ông/Bà <span id="ho_va_ten2">{ho_va_ten}</span>
+            </div>
+
+            <!-- Decision Content -->
+            <div class="decision-content-title">QUYẾT ĐỊNH</div>
+
+            <div class="article">
+                <span class="article-number">Điều 1.</span> Nay cho Ông/Bà <span id="ho_va_ten3">{ho_va_ten}</span>
+            </div>
+
+            <div class="info-line">
+                Giữ chức vụ: <span id="chuc_vu">{chuc_vu}</span>. Bộ phận: <span id="bo_phan">{bo_phan}</span>
+            </div>
+
+            <div class="info-line">
+                Được nghỉ việc từ <span id="tu_ngay">{tu_ngay}</span>
+            </div>
+
+            <div class="info-line">
+                Lý do: <span id="ly_do">{ly_do}</span>
+            </div>
+
+            <div class="article">
+                <span class="article-number">Điều 2.</span> Quyết định này có hiệu lực kể từ ngày ký.
+            </div>
+
+            <div class="final-paragraph">
+                Bà ĐỖ THỊ KIM THỦY, phòng Hành chính Nhân sự và các bộ phận có liên quan chịu trách nhiệm thi hành Quyết
+                định này./.
+            </div>
+
+            <!-- Signature Section -->
+            <div class="signature-container">
+                <div class="recipient-section">
+                    <div class="recipient-title">Nơi nhận:</div>
+                    <div class="recipient-item">- Ông/Bà có tên tại Điều 1;</div>
+                    <div class="recipient-item">- Tổng Giám đốc ĐỖ THỊ KIM THỦY;</div>
+                    <div class="recipient-item">- Phòng Hành chính Nhân <span class="underline">sự</span>;</div>
+                    <div class="recipient-item">- <span class="underline">Lưu</span>: ......</div>
+                </div>
+
+                <div class="signature-section">
+                    <div class="signature-date"><span id="dia_diem">TP.HCM</span>, <span id="ngay_qd">{ngay_qd}</span>
+                    </div>
+                    <div class="signature-title">GIÁM ĐỐC</div>
+                    <div class="signature-note">(Ký, ghi rõ họ tên, đóng dấu)</div>
+                    <div class="signature-name">ĐỖ THỊ KIM THỦY</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+    <script>
+        // Global variable to store decision data for Word export
+        let globalDecisionData = null;
+
+        // Function to get URL parameter
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        // Function to format Vietnamese date
+        function formatVietnameseDate(dateString) {
+            if (!dateString) return '';
+
+            try {
+                let date;
+                if (dateString.includes('/')) {
+                    const parts = dateString.split('/');
+                    date = new Date(parts[2], parts[1] - 1, parts[0]); // dd/mm/yyyy
+                } else if (dateString.includes('-')) {
+                    date = new Date(dateString); // yyyy-mm-dd
+                } else {
+                    date = new Date(dateString);
+                }
+
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+
+                return `ngày ${day} tháng ${month} năm ${year}`;
+            } catch (error) {
+                console.error('Error formatting Vietnamese date:', error);
+                return dateString;
+            }
+        }
+
+        // Function to format date for display (dd/mm/yyyy)
+        function formatDateDisplay(dateString) {
+            if (!dateString) return '';
+
+            try {
+                let date;
+                if (dateString.includes('/')) {
+                    const parts = dateString.split('/');
+                    if (parts.length === 3) {
+                        if (parts[2].length === 4) {
+                            return dateString; // Already in correct format
+                        } else {
+                            date = new Date(parts[0], parts[1] - 1, parts[2]);
+                        }
+                    }
+                } else if (dateString.includes('-')) {
+                    date = new Date(dateString); // yyyy-mm-dd
+                } else {
+                    date = new Date(dateString);
+                }
+
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+
+                return `${day}/${month}/${year}`;
+            } catch (error) {
+                console.error('Error formatting date:', error);
+                return dateString;
+            }
+        }
+
+        // Function to determine location based on date
+        function getLocationByDate(dateString) {
+            if (!dateString) return 'TP.HCM';
+
+            try {
+                let date;
+                if (dateString.includes('/')) {
+                    const parts = dateString.split('/');
+                    date = new Date(parts[2], parts[1] - 1, parts[0]); // dd/mm/yyyy
+                } else if (dateString.includes('-')) {
+                    date = new Date(dateString); // yyyy-mm-dd
+                } else {
+                    date = new Date(dateString);
+                }
+
+                // Ngày 1 tháng 7 năm 2025
+                const cutoffDate = new Date(2025, 6, 1); // Month is 0-indexed, so 6 = July
+
+                return date < cutoffDate ? 'Bình Dương' : 'TP.HCM';
+            } catch (error) {
+                console.error('Error determining location:', error);
+                return 'TP.HCM'; // Default fallback
+            }
+        }
+
+        // Function to populate decision data from URL parameters
+        function populateDecisionDataFromURL() {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+
+                // Define parameter mapping
+                const paramMapping = {
+                    'so_hop_dong': 'so_hop_dong',
+                    'ngay_hop_dong': 'ngay_hop_dong',
+                    'ngay_qd': 'ngay_qd', // Thêm dòng này
+                    'ho_va_ten1': 'ho_va_ten',
+                    'ho_va_ten2': 'ho_va_ten',
+                    'ho_va_ten3': 'ho_va_ten',
+                    'chuc_vu': 'chuc_vu',
+                    'bo_phan': 'bo_phan',
+                    'tu_ngay': 'tu_ngay',
+                    'ly_do': 'ly_do'
+                };
+
+                let missingParams = [];
+                let decisionData = {};
+
+                // Process each parameter
+                Object.keys(paramMapping).forEach(elementId => {
+                    const paramName = paramMapping[elementId];
+                    const paramValue = urlParams.get(paramName);
+
+                    if (paramValue) {
+                        let displayValue = paramValue;
+
+                        // Format dates appropriately
+                        if (paramName === 'ngay_hop_dong' || paramName === 'ngay_qd') {
+                            displayValue = formatVietnameseDate(paramValue);
+                        } else if (paramName === 'tu_ngay') {
+                            displayValue = formatDateDisplay(paramValue);
+                        }
+
+                        // Set the value in the document
+                        const element = document.getElementById(elementId);
+                        if (element) {
+                            element.textContent = displayValue;
+                        }
+
+                        // Store for Word export
+                        decisionData[paramName] = paramValue;
+                    }
+                });
+
+                // Store data globally for Word export
+                globalDecisionData = decisionData;
+
+                // Check for missing required parameters
+                const requiredParams = ['ho_va_ten', 'chuc_vu', 'tu_ngay'];
+                const missingRequired = requiredParams.filter(param => !urlParams.get(param));
+
+                if (missingRequired.length > 0) {
+                    showWarning(`Thiếu các thông tin quan trọng: ${missingRequired.join(', ')}`);
+                }
+
+                // Set location based on decision date
+                const ngayQdParam = urlParams.get('ngay_qd');
+                if (ngayQdParam) {
+                    const location = getLocationByDate(ngayQdParam);
+                    const locationElement = document.getElementById('dia_diem');
+                    if (locationElement) {
+                        locationElement.textContent = location;
+                    }
+                }
+
+                return true;
+
+            } catch (error) {
+                console.error('Error populating decision data from URL:', error);
+                throw error;
+            }
+        }
+
+        // Function to show warning message
+        function showWarning(message) {
+            const warningDiv = document.createElement('div');
+            warningDiv.className = 'missing-param';
+            warningDiv.innerHTML = `
+                <i class="fa fa-exclamation-triangle"></i>
+                <strong>Cảnh báo:</strong> ${message}
+            `;
+            document.getElementById('content').insertBefore(warningDiv, document.getElementById('content').firstChild);
+        }
+
+        // Function to show error message
+        function showError(message) {
+            const loadingDiv = document.getElementById('loading');
+            loadingDiv.innerHTML = `
+                <div class="error-message">
+                    <i class="fa fa-exclamation-triangle" style="font-size: 48px; margin-bottom: 20px;"></i>
+                    <h4>Lỗi tải dữ liệu</h4>
+                    <p>${message}</p>
+                    <button onclick="location.reload()" class="btn btn-primary">Thử lại</button>
+                </div>
+            `;
+        }
+
+        // Function to show success and display decision
+        function showDecision() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('page').style.display = 'block';
+            document.getElementById('actionButtons').style.display = 'flex';
+        }
+
+        // Function to export to Word
+        async function exportToWord() {
+            try {
+                // Show loading
+                document.getElementById('loading-word').classList.remove('hidden');
+
+                // Get data from URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+
+                // Prepare data for Word template
+                const wordData = {
+                    so_hop_dong: urlParams.get('so_hop_dong') || '',
+                    ngay_hop_dong: formatVietnameseDate(urlParams.get('ngay_hop_dong')) || '',
+                    ngay_qd: formatVietnameseDate(urlParams.get('ngay_qd')) || '',
+                    ho_va_ten: urlParams.get('ho_va_ten') || '',
+                    chuc_vu: urlParams.get('chuc_vu') || '',
+                    bo_phan: urlParams.get('bo_phan') || '',
+                    tu_ngay: formatDateDisplay(urlParams.get('tu_ngay')) || '',
+                    ly_do: urlParams.get('ly_do') || '',
+                    dia_diem: getLocationByDate(urlParams.get('ngay_qd')) // Thêm dòng này
+                };
+
+                // Fetch Word template from server
+                const response = await fetch('https://rnd6ws.github.io/templates/quyet_dinh_nghi_viec_template.docx');
+                if (!response.ok) {
+                    throw new Error('Không thể tải template Word');
+                }
+                const templateContent = await response.arrayBuffer();
+
+                // Create new instances of PizZip and docxtemplater
+                const zip = new PizZip(templateContent);
+                const doc = new window.docxtemplater(zip, {
+                    paragraphLoop: true,
+                    linebreaks: true
+                });
+
+                // Set data to template
+                doc.setData(wordData);
+                doc.render();
+
+                // Generate and download file
+                const blob = doc.getZip().generate({
+                    type: "blob",
+                    mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                });
+
+                const fileName = `Quyet_dinh_nghi_viec_${wordData.ho_va_ten.replace(/\s+/g, '_') || 'unknown'}.docx`;
+                saveAs(blob, fileName);
+
+                // Hide loading
+                document.getElementById('loading-word').classList.add('hidden');
+
+            } catch (error) {
+                console.error('Error exporting to Word:', error);
+                alert('Có lỗi khi xuất file Word: ' + error.message);
+                document.getElementById('loading-word').classList.add('hidden');
+            }
+        }
+
+        // Main initialization function
+        function initialize() {
+            try {
+                // Check if we have URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+
+                if (urlParams.toString() === '') {
+                    throw new Error('Không tìm thấy thông tin quyết định trong URL. Vui lòng kiểm tra lại đường dẫn.');
+                }
+
+                // Populate decision data from URL parameters
+                populateDecisionDataFromURL();
+
+                // Show the decision
+                showDecision();
+
+            } catch (error) {
+                console.error('Initialization failed:', error);
+                showError(error.message);
+            }
+        }
+
+        // CSRF token setup
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            initialize();
+        });
+
+        // Example URL format for reference
+        console.log(`
+Ví dụ URL để sử dụng:
+quyet_dinh_nghi_viec.html?so_hop_dong=HD001&ngay_hop_dong=2025-01-15&ho_va_ten=Nguyễn Văn A&chuc_vu=Nhân viên&bo_phan=Phòng Kế toán&tu_ngay=2025-02-01&ly_do=Xin nghỉ việc theo nguyện vọng cá nhân
+
+Các tham số có thể truyền:
+- so_hop_dong: Số hợp đồng
+- ngay_hop_dong: Ngày hợp đồng (YYYY-MM-DD hoặc DD/MM/YYYY)
+- ho_va_ten: Họ và tên nhân viên
+- chuc_vu: Chức vụ
+- bo_phan: Bộ phận
+- tu_ngay: Từ ngày (YYYY-MM-DD hoặc DD/MM/YYYY)
+- ly_do: Lý do nghỉ việc
+        `);
+    </script>
+</body>
+
+</html>
